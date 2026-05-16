@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frameworks de Governança de TI · Guia Interativo</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07070f;--bg2:#0e0e1a;--bg3:#141422;--card:#18182a;--card2:#1e1e30;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.12);
+  --text:#eeeef8;--text2:#8888bb;--text3:#44445a;
+  --blue:#4f8ef7;--blue2:#1a3a6e;
+  --green:#2dd4a0;--green2:#0d3d2e;
+  --amber:#f5a623;--amber2:#3d2800;
+  --red:#f75f5f;--red2:#3d1010;
+  --purple:#a78bfa;--purple2:#2d1f4e;
+  --teal:#22d3ee;--teal2:#0d3040;
+  --pink:#f472b6;--pink2:#3d1030;
+  --orange:#fb923c;--orange2:#3d1a00;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(79,142,247,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(79,142,247,0.02) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0;}
+
+/* HEADER */
+.header{background:rgba(7,7,15,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border2);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.header-left{display:flex;align-items:center;gap:12px;}
+.logo{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--blue),var(--purple));display:flex;align-items:center;justify-content:center;font-size:20px;}
+.header h1{font-size:17px;font-weight:600;letter-spacing:-0.3px;}
+.header p{font-size:10px;color:var(--text2);margin-top:1px;}
+.header-right{display:flex;align-items:center;gap:8px;}
+.search-wrap{position:relative;}
+.search-inp{background:var(--card);border:1px solid var(--border2);color:var(--text);font-family:inherit;font-size:12px;padding:7px 14px 7px 32px;border-radius:99px;outline:none;width:240px;transition:border-color 0.2s;}
+.search-inp:focus{border-color:rgba(79,142,247,0.4);}
+.search-inp::placeholder{color:var(--text3);}
+.search-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--text3);}
+.count-badge{background:var(--blue2);color:var(--blue);font-size:10px;font-weight:600;padding:4px 10px;border-radius:99px;border:1px solid rgba(79,142,247,0.2);}
+
+/* CATEGORIAS */
+.cats-wrap{background:var(--bg2);border-bottom:1px solid var(--border);padding:12px 24px;position:sticky;top:73px;z-index:99;overflow-x:auto;scrollbar-width:none;}
+.cats-wrap::-webkit-scrollbar{display:none;}
+.cats{display:flex;gap:6px;white-space:nowrap;}
+.cat-btn{display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:99px;border:1px solid var(--border2);background:transparent;color:var(--text2);font-size:11px;font-weight:500;cursor:pointer;font-family:inherit;transition:all 0.2s;white-space:nowrap;}
+.cat-btn:hover{border-color:var(--border2);color:var(--text);}
+.cat-btn.active{color:#fff;border-color:transparent;}
+.cat-icon{font-size:13px;}
+
+/* HERO */
+.hero{padding:40px 24px 24px;text-align:center;position:relative;z-index:1;}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(79,142,247,0.1);border:1px solid rgba(79,142,247,0.2);color:var(--blue);font-size:10px;font-weight:600;padding:5px 14px;border-radius:99px;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:16px;}
+.hero h2{font-size:clamp(28px,4vw,48px);font-weight:700;letter-spacing:-1px;margin-bottom:12px;line-height:1.1;}
+.hero h2 span{background:linear-gradient(135deg,var(--blue),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero p{font-size:14px;color:var(--text2);max-width:600px;margin:0 auto 24px;line-height:1.7;}
+.stats{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;}
+.stat{text-align:center;}
+.stat-val{font-size:28px;font-weight:700;background:linear-gradient(135deg,var(--blue),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.stat-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;}
+
+/* GRID */
+.grid-wrap{padding:20px 24px 40px;position:relative;z-index:1;}
+.frameworks-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;}
+
+/* FRAMEWORK CARD */
+.fw-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:transform 0.2s,border-color 0.2s,box-shadow 0.2s;cursor:pointer;position:relative;}
+.fw-card:hover{transform:translateY(-3px);border-color:var(--border2);box-shadow:0 8px 32px rgba(0,0,0,0.3);}
+.fw-card-top{padding:16px 18px 12px;border-bottom:1px solid var(--border);}
+.fw-card-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px;}
+.fw-icon{font-size:28px;margin-bottom:0;}
+.fw-badges{display:flex;flex-direction:column;align-items:flex-end;gap:4px;}
+.fw-badge{font-size:9px;font-weight:700;padding:2px 8px;border-radius:99px;letter-spacing:0.04em;}
+.fw-name{font-size:16px;font-weight:700;letter-spacing:-0.3px;margin-bottom:4px;}
+.fw-fullname{font-size:10px;color:var(--text2);margin-bottom:8px;font-style:italic;}
+.fw-desc{font-size:12px;color:var(--text2);line-height:1.6;}
+.fw-card-body{padding:12px 18px;}
+.fw-pillars{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;}
+.fw-pillar{font-size:10px;padding:3px 8px;border-radius:6px;background:var(--bg3);color:var(--text2);border:1px solid var(--border);}
+.fw-card-footer{display:flex;align-items:center;justify-content:space-between;}
+.fw-tools{font-size:10px;color:var(--text3);}
+.fw-btn{font-size:10px;font-weight:600;color:var(--blue);background:transparent;border:none;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:3px;}
+.fw-accent{position:absolute;top:0;left:0;right:0;height:3px;}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px);}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--card);border:1px solid var(--border2);border-radius:18px;width:100%;max-width:760px;max-height:88vh;overflow-y:auto;position:relative;}
+.modal::-webkit-scrollbar{width:3px;}
+.modal::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+.modal-hero{padding:24px 24px 0;position:relative;}
+.modal-hero-top{display:flex;align-items:center;gap:16px;margin-bottom:16px;}
+.modal-icon{font-size:48px;}
+.modal-close{position:absolute;top:20px;right:20px;background:var(--bg3);border:1px solid var(--border2);color:var(--text2);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.modal-close:hover{background:var(--red2);color:var(--red);}
+.modal-name{font-size:24px;font-weight:700;letter-spacing:-0.5px;}
+.modal-fullname{font-size:12px;color:var(--text2);margin-top:2px;font-style:italic;}
+.modal-badges{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;}
+.modal-body{padding:20px 24px 24px;}
+.modal-section{margin-bottom:20px;}
+.modal-section-title{font-size:10px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border);}
+.modal-text{font-size:13px;color:var(--text2);line-height:1.75;}
+.pillar-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;}
+.pillar-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px;}
+.pillar-card-icon{font-size:18px;margin-bottom:6px;}
+.pillar-card-name{font-size:11px;font-weight:600;margin-bottom:3px;}
+.pillar-card-desc{font-size:10px;color:var(--text2);line-height:1.5;}
+.practice-list{display:flex;flex-direction:column;gap:8px;}
+.practice-item{display:flex;gap:10px;background:var(--bg3);border-radius:10px;padding:12px;border:1px solid var(--border);}
+.practice-num{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0;margin-top:1px;}
+.practice-text{font-size:12px;color:var(--text2);line-height:1.6;}
+.practice-text strong{color:var(--text);font-weight:600;}
+.tools-grid{display:flex;flex-wrap:wrap;gap:6px;}
+.tool-tag{font-size:11px;padding:4px 10px;border-radius:8px;background:var(--bg3);border:1px solid var(--border2);color:var(--text2);}
+.connections-grid{display:flex;flex-wrap:wrap;gap:6px;}
+.conn-tag{font-size:10px;padding:3px 9px;border-radius:99px;border:1px solid;}
+.modal-divider{height:1px;background:var(--border);margin:20px 0;}
+
+/* EMPTY */
+.empty{text-align:center;padding:60px 20px;color:var(--text3);}
+.empty-icon{font-size:48px;margin-bottom:12px;}
+.empty-text{font-size:14px;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+
+@media(max-width:768px){.frameworks-grid{grid-template-columns:1fr;}.search-inp{width:160px;}.stats{gap:16px;}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <div class="logo">📚</div>
+    <div>
+      <h1>Frameworks de Governança de TI</h1>
+      <p>Guia interativo · Conceitos · Pilares · Aplicação prática</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input class="search-inp" id="searchInp" placeholder="Buscar framework..." oninput="filtrar()"/>
+    </div>
+    <div class="count-badge" id="countBadge">0 frameworks</div>
+  </div>
+</div>
+
+<!-- CATEGORIAS -->
+<div class="cats-wrap">
+  <div class="cats" id="catsEl"></div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">✦ Guia completo em português</div>
+  <h2>Todos os Frameworks de<br><span>Governança de TI</span></h2>
+  <p>Do COBIT ao ISO 42001 — entenda o que cada framework faz, como aplicar na prática e como eles se conectam para construir uma Governança de TI madura.</p>
+  <div class="stats">
+    <div class="stat"><div class="stat-val" id="statTotal">0</div><div class="stat-label">Frameworks</div></div>
+    <div class="stat"><div class="stat-val">9</div><div class="stat-label">Categorias</div></div>
+    <div class="stat"><div class="stat-val">100%</div><div class="stat-label">Em português</div></div>
+    <div class="stat"><div class="stat-val">∞</div><div class="stat-label">Aplicação prática</div></div>
+  </div>
+</div>
+
+<!-- GRID -->
+<div class="grid-wrap">
+  <div class="frameworks-grid" id="fwGrid"></div>
+  <div class="empty" id="emptyState" style="display:none;">
+    <div class="empty-icon">🔍</div>
+    <div class="empty-text">Nenhum framework encontrado para essa busca.</div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<script>
+const categorias = [
+  {id:'todos',label:'Todos',icon:'🌐',color:'#4f8ef7'},
+  {id:'governanca',label:'Governança TI',icon:'🏛️',color:'#4f8ef7'},
+  {id:'seguranca',label:'Segurança',icon:'🔐',color:'#f75f5f'},
+  {id:'ia',label:'IA & Dados',icon:'🤖',color:'#a78bfa'},
+  {id:'projetos',label:'Projetos',icon:'📁',color:'#a78bfa'},
+  {id:'processos',label:'Processos',icon:'⚙️',color:'#f5a623'},
+  {id:'riscos',label:'Riscos',icon:'⚠️',color:'#f75f5f'},
+  {id:'financeiro',label:'Financeiro',icon:'💰',color:'#2dd4a0'},
+  {id:'arquitetura',label:'Arquitetura',icon:'🏗️',color:'#22d3ee'},
+  {id:'qualidade',label:'Qualidade',icon:'✅',color:'#2dd4a0'},
+];
+
+const frameworks = [
+  // ===== GOVERNANÇA TI =====
+  {
+    id:'cobit',cat:'governanca',icon:'📐',name:'COBIT 2019',fullname:'Control Objectives for Information and Related Technologies',
+    color:'#4f8ef7',
+    badges:[{txt:'Governança',bg:'#1a3a6e',color:'#4f8ef7'},{txt:'ISO Alinhado',bg:'#0d3d2e',color:'#2dd4a0'}],
+    desc:'Framework de Governança e Gestão de TI que define como a TI deve ser dirigida, avaliada e monitorada para gerar valor ao negócio com riscos controlados.',
+    pillars:['EDM — Avaliar, Dirigir e Monitorar','APO — Alinhar, Planejar e Organizar','BAI — Construir, Adquirir e Implementar','DSS — Entregar, Servir e Suportar','MEA — Monitorar, Avaliar e Assegurar'],
+    pillarDetails:[
+      {icon:'👑',name:'EDM',desc:'Governança — define objetivos, monitora desempenho e assegura conformidade da TI com a estratégia do negócio.'},
+      {icon:'🗺️',name:'APO',desc:'Gestão estratégica — planejamento, orçamento, qualidade, riscos, inovação e gestão de fornecedores.'},
+      {icon:'🔨',name:'BAI',desc:'Construção e mudança — gerencia programas, projetos, mudanças e ativos de TI.'},
+      {icon:'⚙️',name:'DSS',desc:'Operações — entrega de serviços, gestão de incidentes, problemas, continuidade e segurança.'},
+      {icon:'📊',name:'MEA',desc:'Monitoramento — avalia desempenho, conformidade, controles internos e auditorias.'},
+    ],
+    practices:[
+      {txt:'<strong>Diagnóstico de maturidade:</strong> avalie cada domínio do COBIT em escala de 0 a 5 para identificar gaps.'},
+      {txt:'<strong>Gestão de incidentes (DSS02):</strong> implante processo formal de abertura, categorização e encerramento de chamados.'},
+      {txt:'<strong>Gestão de fornecedores (APO10):</strong> defina critérios de homologação, avaliação de SLA e revisão periódica.'},
+      {txt:'<strong>Gestão orçamentária (APO06):</strong> separe CAPEX e OPEX, defina centros de custo e monitore desvios mensalmente.'},
+      {txt:'<strong>Monitoramento (MEA01):</strong> crie KPIs para cada processo e apresente à diretoria em dashboards executivos.'},
+    ],
+    tools:['ServiceNow GRC','ARIS','Microsoft 365','Power BI','Planilhas Google','Portal Gov TI'],
+    connections:['ITIL 4','ISO 27001','ISO 20000','NIST CSF','LGPD','TBM'],
+    when:'Quando a empresa precisa estruturar a Governança de TI do zero ou elevar sua maturidade.',
+    nivel:'Estratégico e Operacional',
+  },
+  {
+    id:'itil',cat:'governanca',icon:'⚙️',name:'ITIL 4',fullname:'Information Technology Infrastructure Library v4',
+    color:'#2dd4a0',
+    badges:[{txt:'ITSM',bg:'#0d3d2e',color:'#2dd4a0'},{txt:'Serviços',bg:'#1a3a6e',color:'#4f8ef7'}],
+    desc:'Conjunto de boas práticas para Gestão de Serviços de TI. Define como planejar, entregar, operar e melhorar continuamente os serviços de TI para gerar valor.',
+    pillars:['Service Value System (SVS)','Quatro Dimensões','Cadeia de Valor do Serviço','34 Práticas de Gestão','Princípios Orientadores'],
+    pillarDetails:[
+      {icon:'🔄',name:'Service Value System',desc:'Sistema que transforma demanda em valor através de oportunidades e práticas integradas.'},
+      {icon:'📐',name:'Quatro Dimensões',desc:'Organizações e pessoas, Informação e tecnologia, Parceiros e fornecedores, Fluxos de valor.'},
+      {icon:'⛓️',name:'Cadeia de Valor',desc:'Planejar, Melhorar, Engajar, Design/Transição, Obter/Construir, Entregar/Suportar.'},
+      {icon:'📋',name:'34 Práticas',desc:'Inclui gestão de incidentes, problemas, mudanças, ativos, SLA, catálogo de serviços e muito mais.'},
+      {icon:'🧭',name:'Princípios Orientadores',desc:'Foque no valor, comece onde está, progrida iterativamente, colabore, pense holísticamente.'},
+    ],
+    practices:[
+      {txt:'<strong>Gestão de Incidentes:</strong> defina SLAs por prioridade (P1=1h, P2=4h, P3=8h) e implante processo de escalonamento automático.'},
+      {txt:'<strong>Gestão de Problemas:</strong> para incidentes recorrentes, abra um Problema e realize RCA — Root Cause Analysis.'},
+      {txt:'<strong>Gestão de Mudanças:</strong> crie o CAB (Change Advisory Board) e classifique mudanças em Padrão, Normal e Emergencial.'},
+      {txt:'<strong>Catálogo de Serviços:</strong> documente todos os serviços de TI disponíveis com SLA, responsável e forma de solicitação.'},
+      {txt:'<strong>Melhoria Contínua:</strong> use o ciclo Plan-Do-Check-Act para evoluir continuamente cada processo.'},
+    ],
+    tools:['ServiceNow','GLPI','Jira Service Management','Freshservice','Zendesk','Portal Gov TI'],
+    connections:['COBIT 2019','ISO 20000','ISO 27001','PMBOK','Lean IT'],
+    when:'Quando a empresa precisa estruturar a entrega de serviços de TI com qualidade e rastreabilidade.',
+    nivel:'Operacional e Tático',
+  },
+  {
+    id:'iso20000',cat:'governanca',icon:'🏆',name:'ISO/IEC 20000',fullname:'Information Technology Service Management',
+    color:'#22d3ee',
+    badges:[{txt:'Norma ISO',bg:'#0d3040',color:'#22d3ee'},{txt:'Certificação',bg:'#0d3d2e',color:'#2dd4a0'}],
+    desc:'Norma internacional para Sistema de Gestão de Serviços de TI (SGSM). Define requisitos para planejar, estabelecer, implementar, operar, monitorar e melhorar serviços de TI.',
+    pillars:['Sistema de Gestão de Serviços','Planejamento e Suporte','Operação de Serviços','Gestão de Relacionamentos','Melhoria Contínua'],
+    pillarDetails:[
+      {icon:'🏗️',name:'SGSM',desc:'Sistema de Gestão de Serviços que define escopo, políticas, objetivos e responsabilidades.'},
+      {icon:'📋',name:'Planejamento',desc:'Define recursos, competências, comunicação e documentação necessários.'},
+      {icon:'⚙️',name:'Operação',desc:'Gestão de incidentes, problemas, mudanças, configuração e continuidade.'},
+      {icon:'🤝',name:'Relacionamentos',desc:'Gestão de fornecedores, contratos e relacionamento com clientes internos e externos.'},
+      {icon:'📈',name:'Melhoria',desc:'Monitoramento de desempenho e melhoria contínua dos serviços.'},
+    ],
+    practices:[
+      {txt:'<strong>Escopo:</strong> defina claramente quais serviços e processos farão parte do SGSM certificado.'},
+      {txt:'<strong>Catálogo de Serviços:</strong> documente todos os serviços com SLA, KPIs e acordos de nível operacional (OLAs).'},
+      {txt:'<strong>Gestão de Fornecedores:</strong> formalize contratos com cláusulas de SLA, penalidades e avaliação periódica.'},
+      {txt:'<strong>Auditoria Interna:</strong> realize auditorias semestrais para verificar conformidade com a norma.'},
+    ],
+    tools:['ServiceNow','GLPI','ISO 20000 Toolkit','Auditorias internas'],
+    connections:['ITIL 4','COBIT 2019','ISO 27001','ISO 31000'],
+    when:'Quando a empresa quer certificação formal de qualidade na entrega de serviços de TI.',
+    nivel:'Estratégico',
+  },
+  {
+    id:'iso37000',cat:'governanca',icon:'🏛️',name:'ISO 37000',fullname:'Governance of Organizations',
+    color:'#4f8ef7',
+    badges:[{txt:'Governança',bg:'#1a3a6e',color:'#4f8ef7'},{txt:'Organizacional',bg:'#2d1f4e',color:'#a78bfa'}],
+    desc:'Norma de Governança Organizacional que define princípios e diretrizes para como as organizações devem ser dirigidas, monitoradas e responsabilizadas.',
+    pillars:['Propósito Organizacional','Geração de Valor','Estratégia e Supervisão','Responsabilidade e Prestação de Contas','Engajamento de Stakeholders'],
+    pillarDetails:[
+      {icon:'🎯',name:'Propósito',desc:'Define o propósito central da organização que orienta todas as decisões de governança.'},
+      {icon:'💎',name:'Valor',desc:'Criação de valor sustentável para todos os stakeholders — não apenas acionistas.'},
+      {icon:'🗺️',name:'Estratégia',desc:'Supervisão da estratégia organizacional pelo órgão de governança.'},
+      {icon:'⚖️',name:'Responsabilidade',desc:'Prestação de contas clara entre níveis de gestão e governança.'},
+      {icon:'👥',name:'Stakeholders',desc:'Engajamento ativo de todas as partes interessadas nas decisões.'},
+    ],
+    practices:[
+      {txt:'<strong>Alinhamento TI-Negócio:</strong> garanta que a estratégia de TI suporte diretamente o propósito organizacional.'},
+      {txt:'<strong>Relatórios executivos:</strong> apresente KPIs de TI ao conselho com linguagem de negócio, não técnica.'},
+      {txt:'<strong>Gestão de stakeholders:</strong> mapeie e gerencie as expectativas de todas as partes interessadas em TI.'},
+    ],
+    tools:['Board de Governança','Relatórios executivos','Dashboard estratégico'],
+    connections:['COBIT 2019','ISO 31000','COSO ERM','TOGAF'],
+    when:'Quando a TI precisa se alinhar à governança corporativa e ao conselho de administração.',
+    nivel:'Estratégico',
+  },
+
+  // ===== SEGURANÇA =====
+  {
+    id:'iso27001',cat:'seguranca',icon:'🛡️',name:'ISO/IEC 27001',fullname:'Information Security Management System — SGSI',
+    color:'#f75f5f',
+    badges:[{txt:'Segurança',bg:'#3d1010',color:'#f75f5f'},{txt:'Certificação',bg:'#0d3d2e',color:'#2dd4a0'}],
+    desc:'Norma internacional para Sistema de Gestão de Segurança da Informação (SGSI). Define requisitos para proteger informações por meio de controles de segurança baseados em risco.',
+    pillars:['Contexto da Organização','Liderança e Comprometimento','Planejamento e Riscos','Suporte e Recursos','Operação e Controles','Avaliação e Melhoria'],
+    pillarDetails:[
+      {icon:'🏢',name:'Contexto',desc:'Define o escopo do SGSI, stakeholders, requisitos legais e contexto interno/externo.'},
+      {icon:'👑',name:'Liderança',desc:'Comprometimento da alta direção, política de segurança e atribuição de responsabilidades.'},
+      {icon:'⚠️',name:'Riscos',desc:'Avaliação e tratamento de riscos de segurança — identificar, analisar e mitigar.'},
+      {icon:'🔧',name:'Suporte',desc:'Recursos, competências, conscientização, comunicação e documentação.'},
+      {icon:'🔐',name:'Controles',desc:'Implementação dos 93 controles do Anexo A cobrindo segurança física, lógica e organizacional.'},
+      {icon:'📊',name:'Melhoria',desc:'Auditorias internas, revisão pela direção e ação corretiva contínua.'},
+    ],
+    practices:[
+      {txt:'<strong>Inventário de ativos:</strong> mapeie todos os ativos de informação — sistemas, dados, equipamentos — e classifique por criticidade.'},
+      {txt:'<strong>Avaliação de riscos:</strong> para cada ativo, identifique ameaças, vulnerabilidades, probabilidade e impacto.'},
+      {txt:'<strong>Política de segurança:</strong> documente e comunique a todos os colaboradores as regras de uso dos recursos de TI.'},
+      {txt:'<strong>Gestão de acessos (IAM):</strong> implante o princípio do menor privilégio — cada usuário acessa só o necessário.'},
+      {txt:'<strong>Gestão de incidentes de segurança:</strong> defina processo de detecção, resposta e notificação de incidentes.'},
+      {txt:'<strong>Auditoria interna:</strong> realize auditorias semestrais e corrija não conformidades antes da auditoria externa.'},
+    ],
+    tools:['Qualys','Tenable','Microsoft Defender','Wazuh','ARIS','ServiceNow GRC'],
+    connections:['ISO 27002','NIST CSF','COBIT 2019','LGPD','ISO 31000','CIS Controls'],
+    when:'Quando a empresa precisa proteger dados, cumprir requisitos legais ou obter certificação de segurança.',
+    nivel:'Estratégico e Operacional',
+  },
+  {
+    id:'iso27002',cat:'seguranca',icon:'📖',name:'ISO/IEC 27002',fullname:'Information Security Controls — Guia de Controles',
+    color:'#f75f5f',
+    badges:[{txt:'Controles',bg:'#3d1010',color:'#f75f5f'},{txt:'Guia Prático',bg:'#1a3a6e',color:'#4f8ef7'}],
+    desc:'Guia prático de implementação dos 93 controles de segurança da ISO 27001. Organizado em 4 temas: organizacionais, pessoas, físicos e tecnológicos.',
+    pillars:['Controles Organizacionais (37)','Controles de Pessoas (8)','Controles Físicos (14)','Controles Tecnológicos (34)'],
+    pillarDetails:[
+      {icon:'🏢',name:'Organizacionais',desc:'Políticas, gestão de ativos, conformidade legal, gestão de incidentes e continuidade.'},
+      {icon:'👤',name:'Pessoas',desc:'Triagem de colaboradores, termos de emprego, conscientização e trabalho remoto.'},
+      {icon:'🏠',name:'Físicos',desc:'Segurança física de instalações, equipamentos, acesso físico e descarte seguro.'},
+      {icon:'💻',name:'Tecnológicos',desc:'Autenticação, criptografia, segurança de rede, proteção contra malware e monitoramento.'},
+    ],
+    practices:[
+      {txt:'<strong>Mapeie os 93 controles:</strong> para cada controle, defina se é Aplicável, Não Aplicável ou Excluído com justificativa.'},
+      {txt:'<strong>Priorize implementação:</strong> comece pelos controles de maior risco — gestão de acessos, criptografia e logs.'},
+      {txt:'<strong>Documente a Declaração de Aplicabilidade (SoA):</strong> documento obrigatório para certificação ISO 27001.'},
+    ],
+    tools:['ISO 27001 Toolkit','GRC Platforms','Planilhas de controle'],
+    connections:['ISO 27001','NIST CSF','CIS Controls','COBIT 2019'],
+    when:'Guia de implementação prática dos controles da ISO 27001.',
+    nivel:'Operacional',
+  },
+  {
+    id:'nist',cat:'seguranca',icon:'🇺🇸',name:'NIST CSF',fullname:'Cybersecurity Framework — National Institute of Standards',
+    color:'#f75f5f',
+    badges:[{txt:'Cibersegurança',bg:'#3d1010',color:'#f75f5f'},{txt:'Framework',bg:'#1a3a6e',color:'#4f8ef7'}],
+    desc:'Framework de Cibersegurança do NIST que organiza as práticas de segurança em 5 funções essenciais: Identificar, Proteger, Detectar, Responder e Recuperar.',
+    pillars:['Identificar (Identify)','Proteger (Protect)','Detectar (Detect)','Responder (Respond)','Recuperar (Recover)'],
+    pillarDetails:[
+      {icon:'🔍',name:'Identificar',desc:'Inventário de ativos, gestão de riscos, governança e avaliação de vulnerabilidades.'},
+      {icon:'🛡️',name:'Proteger',desc:'Controle de acesso, treinamento, proteção de dados, manutenção e tecnologias de proteção.'},
+      {icon:'👁️',name:'Detectar',desc:'Monitoramento contínuo, detecção de anomalias e processos de detecção de eventos.'},
+      {icon:'🚨',name:'Responder',desc:'Plano de resposta a incidentes, comunicação, análise e mitigação.'},
+      {icon:'🔄',name:'Recuperar',desc:'Plano de recuperação, melhorias pós-incidente e comunicação de recuperação.'},
+    ],
+    practices:[
+      {txt:'<strong>Inventário de ativos:</strong> mapeie todos os ativos críticos — sistemas, dados e infraestrutura — (Identificar).'},
+      {txt:'<strong>Controle de acesso:</strong> implante MFA, menor privilégio e revisão periódica de acessos (Proteger).'},
+      {txt:'<strong>SIEM:</strong> implante monitoramento contínuo de logs para detectar anomalias em tempo real (Detectar).'},
+      {txt:'<strong>Plano de resposta:</strong> documente o processo de resposta a incidentes com papéis e prazos definidos (Responder).'},
+      {txt:'<strong>Testes de DR:</strong> realize testes de recuperação de desastres semestralmente (Recuperar).'},
+    ],
+    tools:['Splunk','IBM QRadar','Microsoft Sentinel','Wazuh','CrowdStrike','Tenable'],
+    connections:['ISO 27001','CIS Controls','COBIT 2019','ISO 31000','NIST AI RMF'],
+    when:'Quando a empresa precisa estruturar sua postura de cibersegurança de forma abrangente.',
+    nivel:'Estratégico e Operacional',
+  },
+  {
+    id:'cis',cat:'seguranca',icon:'🎯',name:'CIS Controls',fullname:'Center for Internet Security Critical Security Controls',
+    color:'#f75f5f',
+    badges:[{txt:'Controles',bg:'#3d1010',color:'#f75f5f'},{txt:'Prático',bg:'#0d3d2e',color:'#2dd4a0'}],
+    desc:'18 controles críticos de segurança priorizados por impacto real. Organizados em 3 grupos de implementação (IG1, IG2, IG3) conforme maturidade da empresa.',
+    pillars:['IG1 — Higiene Básica (6 controles)','IG2 — Empresas médias (9 controles)','IG3 — Empresas maduras (3 controles)','Automação e métricas'],
+    pillarDetails:[
+      {icon:'🟢',name:'IG1 — Básico',desc:'Inventário de ativos, configurações seguras, gestão de contas, proteção de e-mail e backups.'},
+      {icon:'🟡',name:'IG2 — Intermediário',desc:'Gestão de vulnerabilidades, logs de auditoria, proteção de dados e gestão de acesso privilegiado.'},
+      {icon:'🔴',name:'IG3 — Avançado',desc:'Testes de penetração, segmentação de rede e resposta a incidentes avançada.'},
+      {icon:'📊',name:'Métricas',desc:'KPIs para cada controle para medir e demonstrar maturidade em segurança.'},
+    ],
+    practices:[
+      {txt:'<strong>Comece pelo IG1:</strong> inventário de hardware, software, configurações seguras e proteção de e-mail são base de tudo.'},
+      {txt:'<strong>Gestão de vulnerabilidades:</strong> escaneie a infraestrutura mensalmente e corrija críticas em 24h.'},
+      {txt:'<strong>Logs centralizados:</strong> centralize todos os logs de sistemas em um SIEM para correlação e alertas.'},
+    ],
+    tools:['Nessus','OpenVAS','Microsoft Defender','CIS-CAT Pro','Splunk'],
+    connections:['NIST CSF','ISO 27001','ISO 27002','COBIT DSS'],
+    when:'Quando a empresa precisa de um checklist prático e priorizado de segurança.',
+    nivel:'Operacional',
+  },
+  {
+    id:'owasp',cat:'seguranca',icon:'🕷️',name:'OWASP',fullname:'Open Web Application Security Project',
+    color:'#f75f5f',
+    badges:[{txt:'AppSec',bg:'#3d1010',color:'#f75f5f'},{txt:'Open Source',bg:'#0d3d2e',color:'#2dd4a0'}],
+    desc:'Projeto open source que define as principais vulnerabilidades de aplicações web (Top 10) e fornece guias de desenvolvimento seguro e testes de segurança.',
+    pillars:['OWASP Top 10','ASVS — Padrão de Verificação','WSTG — Guia de Testes','SAMM — Modelo de Maturidade','Ferramentas gratuitas'],
+    pillarDetails:[
+      {icon:'🔟',name:'Top 10',desc:'As 10 vulnerabilidades mais críticas: Injeção SQL, Autenticação falha, XSS, SSRF, e outras.'},
+      {icon:'✅',name:'ASVS',desc:'Padrão de verificação de segurança de aplicações com mais de 300 requisitos de segurança.'},
+      {icon:'🧪',name:'WSTG',desc:'Guia completo de testes de segurança web com técnicas e ferramentas específicas.'},
+      {icon:'📈',name:'SAMM',desc:'Modelo de maturidade de segurança de software para avaliar e melhorar práticas de desenvolvimento.'},
+      {icon:'🛠️',name:'Ferramentas',desc:'ZAP, Juice Shop, Dependency-Check e outras ferramentas gratuitas de segurança.'},
+    ],
+    practices:[
+      {txt:'<strong>Revisão de código:</strong> implante SAST (análise estática) no pipeline de CI/CD para detectar vulnerabilidades antes do deploy.'},
+      {txt:'<strong>Pentest regular:</strong> realize testes de penetração nas aplicações ao menos semestralmente.'},
+      {txt:'<strong>Treinamento de devs:</strong> capacite a equipe de desenvolvimento nas vulnerabilidades do Top 10.'},
+      {txt:'<strong>WAF:</strong> implante Web Application Firewall para proteção em tempo real contra ataques comuns.'},
+    ],
+    tools:['OWASP ZAP','Burp Suite','SonarQube','Snyk','Checkmarx','Veracode'],
+    connections:['ISO 27001','NIST CSF','CIS Controls','ISO 27002'],
+    when:'Quando a empresa desenvolve ou utiliza aplicações web e precisa garantir segurança no código.',
+    nivel:'Operacional',
+  },
+
+  // ===== IA & DADOS =====
+  {
+    id:'iso42001',cat:'ia',icon:'🤖',name:'ISO/IEC 42001',fullname:'Artificial Intelligence Management System — AIMS',
+    color:'#a78bfa',
+    badges:[{txt:'Governança IA',bg:'#2d1f4e',color:'#a78bfa'},{txt:'ISO 2023',bg:'#0d3040',color:'#22d3ee'}],
+    desc:'Primeira norma internacional para Sistema de Gestão de Inteligência Artificial. Define como as organizações devem desenvolver, implantar e usar IA de forma responsável, ética e transparente.',
+    pillars:['Contexto e Partes Interessadas','Liderança e Política de IA','Planejamento e Riscos de IA','Operação e Controles','Avaliação e Melhoria'],
+    pillarDetails:[
+      {icon:'🏢',name:'Contexto',desc:'Escopo do AIMS, stakeholders internos e externos, requisitos legais e impactos sociais da IA.'},
+      {icon:'👑',name:'Liderança',desc:'Comprometimento da alta direção com uso responsável de IA e designação de responsável (AI Officer).'},
+      {icon:'⚠️',name:'Riscos IA',desc:'Avaliação de riscos específicos de IA — vieses, explicabilidade, privacidade e segurança dos modelos.'},
+      {icon:'🔐',name:'Controles',desc:'Controles para desenvolvimento, teste, implantação e monitoramento de sistemas de IA.'},
+      {icon:'📈',name:'Melhoria',desc:'Auditorias, revisões e melhoria contínua do uso de IA na organização.'},
+    ],
+    practices:[
+      {txt:'<strong>Inventário de modelos IA:</strong> mapeie todos os modelos em uso — fornecedor, finalidade, dados utilizados e responsável.'},
+      {txt:'<strong>Classificação de risco:</strong> classifique cada modelo por nível de risco (Baixo, Médio, Alto, Proibido) conforme impacto.'},
+      {txt:'<strong>Política de IA:</strong> documente diretrizes de uso ético, transparência e responsabilidade para sistemas de IA.'},
+      {txt:'<strong>DPIA para IA:</strong> realize avaliação de impacto à proteção de dados para modelos que usam dados pessoais.'},
+      {txt:'<strong>Explicabilidade:</strong> garanta que decisões tomadas por IA possam ser explicadas e auditadas.'},
+    ],
+    tools:['MLflow','Weights & Biases','IBM OpenScale','Microsoft Responsible AI','Google Vertex AI'],
+    connections:['LGPD','GDPR','NIST AI RMF','EU AI Act','ISO 27001','COBIT 2019'],
+    when:'Quando a empresa usa ou desenvolve sistemas de IA e precisa garantir uso responsável e conforme.',
+    nivel:'Estratégico e Operacional',
+  },
+  {
+    id:'nistai',cat:'ia',icon:'🧠',name:'NIST AI RMF',fullname:'Artificial Intelligence Risk Management Framework',
+    color:'#a78bfa',
+    badges:[{txt:'Risco IA',bg:'#2d1f4e',color:'#a78bfa'},{txt:'NIST 2023',bg:'#3d1010',color:'#f75f5f'}],
+    desc:'Framework do NIST para gestão de riscos específicos de sistemas de IA. Organizado em 4 funções: Governar, Mapear, Medir e Gerenciar riscos de IA.',
+    pillars:['GOVERN — Governar IA','MAP — Mapear Riscos','MEASURE — Medir','MANAGE — Gerenciar'],
+    pillarDetails:[
+      {icon:'👑',name:'GOVERN',desc:'Cultura, políticas, processos e estrutura organizacional para gestão responsável de IA.'},
+      {icon:'🗺️',name:'MAP',desc:'Identificação e categorização de riscos de IA — contexto, impactos e partes afetadas.'},
+      {icon:'📊',name:'MEASURE',desc:'Análise e avaliação quantitativa e qualitativa dos riscos identificados.'},
+      {icon:'⚙️',name:'MANAGE',desc:'Priorização, resposta e monitoramento dos riscos de IA ao longo do ciclo de vida.'},
+    ],
+    practices:[
+      {txt:'<strong>Avalie impactos:</strong> para cada modelo de IA, identifique impactos em grupos vulneráveis, privacidade e segurança.'},
+      {txt:'<strong>Documentação:</strong> mantenha model cards documentando propósito, limitações e métricas de cada modelo.'},
+      {txt:'<strong>Monitoramento:</strong> implante monitoramento contínuo de drift e degradação de performance dos modelos.'},
+    ],
+    tools:['IBM AI Fairness 360','Google Model Cards','Microsoft InterpretML','Evidently AI'],
+    connections:['ISO 42001','EU AI Act','NIST CSF','ISO 27001','LGPD'],
+    when:'Quando a empresa precisa estruturar gestão de riscos específicos de sistemas de IA.',
+    nivel:'Estratégico',
+  },
+  {
+    id:'lgpd',cat:'ia',icon:'⚖️',name:'LGPD',fullname:'Lei Geral de Proteção de Dados — Lei 13.709/2018',
+    color:'#a78bfa',
+    badges:[{txt:'Lei Brasileira',bg:'#2d1f4e',color:'#a78bfa'},{txt:'Dados Pessoais',bg:'#0d3040',color:'#22d3ee'}],
+    desc:'Lei brasileira que regula o tratamento de dados pessoais por pessoas físicas e jurídicas. Baseada no GDPR europeu, define bases legais, direitos dos titulares e obrigações das empresas.',
+    pillars:['Bases Legais de Tratamento','Direitos dos Titulares','Agentes de Tratamento','DPO — Encarregado','ANPD — Autoridade Nacional'],
+    pillarDetails:[
+      {icon:'📋',name:'Bases Legais',desc:'10 bases legais — consentimento, obrigação legal, execução de contrato, legítimo interesse e outras.'},
+      {icon:'👤',name:'Direitos',desc:'Acesso, correção, eliminação, portabilidade, informação e oposição ao tratamento.'},
+      {icon:'🏢',name:'Agentes',desc:'Controlador (decide o tratamento), Operador (realiza o tratamento) e Sub-operadores.'},
+      {icon:'🧑‍💼',name:'DPO',desc:'Data Protection Officer — responsável pela conformidade com a LGPD e canal com a ANPD.'},
+      {icon:'⚖️',name:'ANPD',desc:'Autoridade Nacional de Proteção de Dados — fiscaliza, aplica sanções e orienta a lei.'},
+    ],
+    practices:[
+      {txt:'<strong>Mapeamento de dados:</strong> identifique todos os dados pessoais tratados — onde estão, por que, por quanto tempo e quem acessa.'},
+      {txt:'<strong>Bases legais:</strong> para cada tratamento, defina a base legal adequada e documente a justificativa.'},
+      {txt:'<strong>Nomeie o DPO:</strong> designe um Encarregado (interno ou externo) e comunique à ANPD se necessário.'},
+      {txt:'<strong>DPIA:</strong> realize Avaliação de Impacto à Proteção de Dados para tratamentos de alto risco.'},
+      {txt:'<strong>Resposta a incidentes:</strong> notifique a ANPD em até 2 dias úteis em caso de vazamento de dados.'},
+    ],
+    tools:['OneTrust','TrustArc','PrivacyTools','Inventário de dados','Cláusulas contratuais'],
+    connections:['GDPR','ISO 27001','ISO 42001','COBIT APO','NIST CSF'],
+    when:'Obrigatória para todas as empresas que tratam dados pessoais de pessoas no Brasil.',
+    nivel:'Legal e Operacional',
+  },
+  {
+    id:'gdpr',cat:'ia',icon:'🇪🇺',name:'GDPR',fullname:'General Data Protection Regulation — Regulamento Europeu',
+    color:'#22d3ee',
+    badges:[{txt:'Lei Europeia',bg:'#0d3040',color:'#22d3ee'},{txt:'Dados Pessoais',bg:'#2d1f4e',color:'#a78bfa'}],
+    desc:'Regulamento europeu de proteção de dados pessoais. Referência global para privacidade, inspirou a LGPD brasileira. Aplica-se a qualquer empresa que trate dados de residentes da UE.',
+    pillars:['Princípios do Tratamento','Direitos dos Titulares','Consentimento','DPO Obrigatório','Transferência Internacional'],
+    pillarDetails:[
+      {icon:'📋',name:'Princípios',desc:'Licitude, transparência, limitação de finalidade, minimização, exatidão, integridade e confidencialidade.'},
+      {icon:'👤',name:'Direitos',desc:'Acesso, retificação, apagamento (direito ao esquecimento), portabilidade e oposição.'},
+      {icon:'✅',name:'Consentimento',desc:'Deve ser livre, específico, informado e inequívoco — e facilmente revogável.'},
+      {icon:'🧑‍💼',name:'DPO',desc:'Obrigatório para certas categorias de tratamento — monitora conformidade e é ponto de contato com autoridade.'},
+      {icon:'🌍',name:'Transferência',desc:'Dados só podem ir para países com proteção adequada ou com cláusulas contratuais padrão.'},
+    ],
+    practices:[
+      {txt:'<strong>Mapeamento completo:</strong> documente todos os tratamentos de dados em um registro de atividades (Art. 30).'},
+      {txt:'<strong>Privacy by Design:</strong> incorpore privacidade desde a concepção de produtos e sistemas.'},
+      {txt:'<strong>Breach notification:</strong> notifique a autoridade supervisora em 72 horas em caso de violação de dados.'},
+    ],
+    tools:['OneTrust','Cookiebot','TrustArc','Microsoft Purview','Didomi'],
+    connections:['LGPD','ISO 27001','ISO 42001','NIST CSF'],
+    when:'Obrigatório para empresas que tratam dados de residentes da União Europeia.',
+    nivel:'Legal e Operacional',
+  },
+  {
+    id:'dama',cat:'ia',icon:'🗄️',name:'DAMA-DMBOK',fullname:'Data Management Body of Knowledge',
+    color:'#22d3ee',
+    badges:[{txt:'Gestão de Dados',bg:'#0d3040',color:'#22d3ee'},{txt:'MDM',bg:'#2d1f4e',color:'#a78bfa'}],
+    desc:'Guia de referência para gestão de dados empresariais. Define 11 áreas de conhecimento cobrindo desde arquitetura de dados até governança, qualidade e segurança.',
+    pillars:['Governança de Dados','Arquitetura de Dados','Qualidade de Dados','MDM — Master Data','Metadados','Segurança de Dados'],
+    pillarDetails:[
+      {icon:'👑',name:'Governança',desc:'Políticas, padrões, papéis e responsabilidades para gestão de dados na organização.'},
+      {icon:'🏗️',name:'Arquitetura',desc:'Modelos de dados, integração entre sistemas e arquitetura de referência.'},
+      {icon:'✅',name:'Qualidade',desc:'Profiling, limpeza, validação e monitoramento contínuo da qualidade dos dados.'},
+      {icon:'🗂️',name:'MDM',desc:'Master Data Management — gestão de dados mestres como cliente, produto e fornecedor.'},
+      {icon:'📋',name:'Metadados',desc:'Catálogo de dados, lineage e dicionário de dados para rastreabilidade.'},
+      {icon:'🔐',name:'Segurança',desc:'Classificação, mascaramento e controle de acesso a dados sensíveis.'},
+    ],
+    practices:[
+      {txt:'<strong>Data Governance Office:</strong> crie um comitê de governança de dados com Data Stewards por domínio.'},
+      {txt:'<strong>Data Catalog:</strong> implante catálogo de dados para inventário, lineage e busca de ativos de dados.'},
+      {txt:'<strong>Data Quality:</strong> defina métricas de qualidade (completude, precisão, consistência) e monitore automaticamente.'},
+      {txt:'<strong>MDM:</strong> unifique dados mestres de clientes e produtos eliminando duplicações entre sistemas.'},
+    ],
+    tools:['Collibra','Alation','Microsoft Purview','Informatica','Apache Atlas','dbt'],
+    connections:['LGPD','GDPR','ISO 8000','COBIT APO','ISO 27001'],
+    when:'Quando a empresa precisa estruturar governança, qualidade e gestão estratégica de dados.',
+    nivel:'Estratégico e Operacional',
+  },
+
+  // ===== PROJETOS =====
+  {
+    id:'pmbok',cat:'projetos',icon:'📊',name:'PMBOK',fullname:'Project Management Body of Knowledge — PMI',
+    color:'#a78bfa',
+    badges:[{txt:'Projetos',bg:'#2d1f4e',color:'#a78bfa'},{txt:'PMI',bg:'#1a3a6e',color:'#4f8ef7'}],
+    desc:'Guia de boas práticas para gestão de projetos do PMI. Define processos, áreas de conhecimento e grupos de processos para entregar projetos com sucesso.',
+    pillars:['Iniciação','Planejamento','Execução','Monitoramento e Controle','Encerramento'],
+    pillarDetails:[
+      {icon:'🚀',name:'Iniciação',desc:'Termo de abertura, identificação de stakeholders e autorização formal do projeto.'},
+      {icon:'📋',name:'Planejamento',desc:'Escopo, cronograma, orçamento, riscos, comunicação e planos de gestão.'},
+      {icon:'⚙️',name:'Execução',desc:'Entrega do trabalho, gestão da equipe, comunicação e aquisições.'},
+      {icon:'📊',name:'Monitoramento',desc:'Controle de escopo, prazo, custo, qualidade e riscos ao longo do projeto.'},
+      {icon:'✅',name:'Encerramento',desc:'Aceitação formal, lições aprendidas e encerramento de contratos.'},
+    ],
+    practices:[
+      {txt:'<strong>TAP — Termo de Abertura:</strong> formalize o início do projeto com escopo, patrocinador e objetivos claros.'},
+      {txt:'<strong>EAP:</strong> crie a Estrutura Analítica do Projeto decompondo entregas em pacotes de trabalho gerenciáveis.'},
+      {txt:'<strong>Registro de riscos:</strong> identifique riscos, probabilidade, impacto e resposta para cada um.'},
+      {txt:'<strong>Relatórios de status:</strong> comunique progresso, desvios e previsões semanalmente aos stakeholders.'},
+    ],
+    tools:['MS Project','Jira','Asana','Monday.com','Trello','Smartsheet'],
+    connections:['PRINCE2','COBIT BAI01','ITIL 4','Scrum','SAFe'],
+    when:'Quando a empresa precisa de metodologia estruturada para gestão de projetos complexos.',
+    nivel:'Tático e Operacional',
+  },
+  {
+    id:'prince2',cat:'projetos',icon:'👑',name:'PRINCE2',fullname:'Projects IN Controlled Environments v2',
+    color:'#a78bfa',
+    badges:[{txt:'Projetos',bg:'#2d1f4e',color:'#a78bfa'},{txt:'Certificação',bg:'#0d3d2e',color:'#2dd4a0'}],
+    desc:'Método estruturado de gestão de projetos amplamente usado no setor público e empresas europeias. Focado em justificativa de negócio, organização clara e controle por estágios.',
+    pillars:['Justificativa de Negócio','Organização','Qualidade','Planos','Riscos','Mudanças','Progresso'],
+    pillarDetails:[
+      {icon:'💼',name:'Business Case',desc:'Todo projeto precisa de justificativa de negócio clara e viável durante todo o ciclo.'},
+      {icon:'👥',name:'Organização',desc:'Papéis bem definidos — Patrocinador, Gerente de Projeto, Equipe e Garantia de Projeto.'},
+      {icon:'✅',name:'Qualidade',desc:'Critérios de aceite definidos no início e verificados ao longo do projeto.'},
+      {icon:'📋',name:'Planos',desc:'Projeto, estágio e equipe — níveis diferentes de planejamento para controle efetivo.'},
+      {icon:'⚠️',name:'Riscos',desc:'Gestão proativa de riscos e oportunidades ao longo de todo o projeto.'},
+      {icon:'🔄',name:'Mudanças',desc:'Processo formal de controle de mudanças no escopo, prazo e custo.'},
+      {icon:'📊',name:'Progresso',desc:'Monitoramento por estágios com pontos de decisão — continuar, ajustar ou encerrar.'},
+    ],
+    practices:[
+      {txt:'<strong>Business Case:</strong> antes de iniciar, documente claramente os benefícios esperados e o retorno do investimento.'},
+      {txt:'<strong>Gestão por estágios:</strong> divida o projeto em estágios com pontos de revisão para decisão de continuidade.'},
+      {txt:'<strong>Exceções:</strong> defina tolerâncias de prazo e custo — quando ultrapassadas, escale ao patrocinador.'},
+    ],
+    tools:['MS Project','Smartsheet','Oracle Primavera','PRINCE2 templates'],
+    connections:['PMBOK','COBIT BAI01','MSP','ITIL 4'],
+    when:'Muito usado em projetos de TI do setor público e em empresas que exigem controle rigoroso.',
+    nivel:'Tático',
+  },
+  {
+    id:'scrum',cat:'projetos',icon:'🏃',name:'Scrum',fullname:'Framework Ágil de Gestão de Projetos',
+    color:'#f5a623',
+    badges:[{txt:'Ágil',bg:'#3d2800',color:'#f5a623'},{txt:'Iterativo',bg:'#0d3d2e',color:'#2dd4a0'}],
+    desc:'Framework ágil para desenvolvimento iterativo e incremental. Organiza o trabalho em Sprints de 1-4 semanas com papéis definidos, eventos e artefatos.',
+    pillars:['Product Owner','Scrum Master','Equipe de Desenvolvimento','Sprint','Backlog'],
+    pillarDetails:[
+      {icon:'👤',name:'Product Owner',desc:'Responsável pelo backlog, priorização e maximização do valor entregue.'},
+      {icon:'🧑‍🏫',name:'Scrum Master',desc:'Facilita o processo, remove impedimentos e protege a equipe de interrupções.'},
+      {icon:'👥',name:'Dev Team',desc:'Equipe auto-organizada e multifuncional que entrega incrementos do produto.'},
+      {icon:'⏱️',name:'Sprint',desc:'Ciclo de trabalho de 1-4 semanas com objetivo claro e entrega de incremento funcionando.'},
+      {icon:'📋',name:'Backlog',desc:'Lista priorizada de funcionalidades — Product Backlog (total) e Sprint Backlog (sprint atual).'},
+    ],
+    practices:[
+      {txt:'<strong>Daily Scrum:</strong> reunião diária de 15 minutos — o que fiz, o que farei e quais impedimentos tenho.'},
+      {txt:'<strong>Sprint Review:</strong> ao final de cada sprint, demonstre o incremento entregue para os stakeholders.'},
+      {txt:'<strong>Retrospectiva:</strong> identifique o que funcionou, o que não funcionou e planos de melhoria.'},
+      {txt:'<strong>Definition of Done:</strong> defina critérios claros do que significa uma tarefa estar realmente concluída.'},
+    ],
+    tools:['Jira','Azure DevOps','Trello','Linear','GitHub Projects','Monday.com'],
+    connections:['SAFe','Kanban','PMBOK','COBIT BAI','XP'],
+    when:'Projetos de desenvolvimento de software, produtos digitais e times que precisam de agilidade.',
+    nivel:'Operacional',
+  },
+  {
+    id:'safe',cat:'projetos',icon:'🚀',name:'SAFe',fullname:'Scaled Agile Framework',
+    color:'#f5a623',
+    badges:[{txt:'Ágil em Escala',bg:'#3d2800',color:'#f5a623'},{txt:'Enterprise',bg:'#1a3a6e',color:'#4f8ef7'}],
+    desc:'Framework para escalar métodos ágeis em grandes organizações. Alinha equipes, programas e portfólio com a estratégia empresarial usando princípios Lean e Agile.',
+    pillars:['Team Level','Program Level','Large Solution','Portfolio Level'],
+    pillarDetails:[
+      {icon:'👥',name:'Team',desc:'Times Scrum/Kanban organizados em squads com autonomia e backlog próprio.'},
+      {icon:'🚂',name:'Program — ART',desc:'Agile Release Train — conjunto de 5 a 12 times trabalhando em cadência sincronizada (PI).'},
+      {icon:'🏭',name:'Large Solution',desc:'Coordenação de múltiplos ARTs para soluções de grande complexidade.'},
+      {icon:'💼',name:'Portfolio',desc:'Alinhamento estratégico — investimento em fluxos de valor baseado na estratégia empresarial.'},
+    ],
+    practices:[
+      {txt:'<strong>PI Planning:</strong> evento trimestral de planejamento com todos os times para alinhar objetivos e dependências.'},
+      {txt:'<strong>Lean Portfolio:</strong> priorize investimentos em fluxos de valor com base no retorno e estratégia.'},
+      {txt:'<strong>OKRs:</strong> alinhe objetivos e resultados-chave da empresa com os times ágeis.'},
+    ],
+    tools:['Jira Align','Azure DevOps','Rally','VersionOne'],
+    connections:['Scrum','Kanban','PMBOK','Lean IT','COBIT'],
+    when:'Organizações com múltiplos times ágeis que precisam de coordenação e alinhamento estratégico.',
+    nivel:'Estratégico e Tático',
+  },
+
+  // ===== PROCESSOS =====
+  {
+    id:'bpmn',cat:'processos',icon:'🔀',name:'BPMN 2.0',fullname:'Business Process Model and Notation',
+    color:'#f5a623',
+    badges:[{txt:'Processos',bg:'#3d2800',color:'#f5a623'},{txt:'Notação',bg:'#1a3a6e',color:'#4f8ef7'}],
+    desc:'Notação padrão para modelagem de processos de negócio. Permite desenhar fluxos de processos de forma visual, padronizada e compreensível para técnicos e não técnicos.',
+    pillars:['Eventos (Start/End)','Atividades (Tasks)','Gateways (Decisões)','Fluxos de Sequência','Raias (Pools/Lanes)','Artefatos'],
+    pillarDetails:[
+      {icon:'⭕',name:'Eventos',desc:'Início (verde), Intermediário (amarelo) e Fim (vermelho) do processo. Podem ser de mensagem, tempo, erro etc.'},
+      {icon:'📦',name:'Atividades',desc:'Tasks (tarefas simples) e Sub-processos (processos aninhados) — o trabalho efetivo do processo.'},
+      {icon:'💠',name:'Gateways',desc:'Pontos de decisão — Exclusivo (XOR), Paralelo (AND) e Inclusivo (OR).'},
+      {icon:'➡️',name:'Fluxos',desc:'Fluxo de sequência (processo), mensagem (entre pools) e associação (artefatos).'},
+      {icon:'🏊',name:'Raias',desc:'Pools (organizações) e Lanes (departamentos/papéis) organizam responsabilidades no processo.'},
+      {icon:'📝',name:'Artefatos',desc:'Objetos de dados, grupos e anotações para enriquecer a documentação do processo.'},
+    ],
+    practices:[
+      {txt:'<strong>AS-IS primeiro:</strong> documente o processo atual (AS-IS) antes de propor melhorias (TO-BE).'},
+      {txt:'<strong>Nível de detalhe:</strong> use nível 1 (macro) para visão executiva e nível 2/3 para operacionalização.'},
+      {txt:'<strong>Valide com quem faz:</strong> sempre valide o fluxo desenhado com quem executa o processo no dia a dia.'},
+      {txt:'<strong>Automatize:</strong> processos bem documentados em BPMN são mais fáceis de automatizar com N8N e RPA.'},
+    ],
+    tools:['Bizagi','Camunda','Lucidchart','draw.io','Microsoft Visio','ARIS','N8N'],
+    connections:['BPM CBOK','COBIT BAI','ISO 9001','Lean IT','Six Sigma'],
+    when:'Para documentar, analisar e automatizar processos de negócio e TI.',
+    nivel:'Operacional',
+  },
+  {
+    id:'bpmcbok',cat:'processos',icon:'📚',name:'BPM CBOK',fullname:'Business Process Management Common Body of Knowledge',
+    color:'#f5a623',
+    badges:[{txt:'BPM',bg:'#3d2800',color:'#f5a623'},{txt:'Gestão',bg:'#1a3a6e',color:'#4f8ef7'}],
+    desc:'Guia de referência para Gestão de Processos de Negócio (BPM). Define conceitos, técnicas e boas práticas para modelar, analisar, melhorar e automatizar processos.',
+    pillars:['Modelagem de Processos','Análise de Processos','Design de Processos','Implementação','Monitoramento','Transformação'],
+    pillarDetails:[
+      {icon:'🎨',name:'Modelagem',desc:'Documenta processos atuais (AS-IS) usando BPMN, fluxogramas e outras notações.'},
+      {icon:'🔍',name:'Análise',desc:'Identifica gargalos, ineficiências e oportunidades de melhoria nos processos.'},
+      {icon:'✏️',name:'Design',desc:'Projeta o processo futuro (TO-BE) com melhorias, automações e controles.'},
+      {icon:'⚙️',name:'Implementação',desc:'Executa as mudanças de processo com gestão de mudança e treinamento.'},
+      {icon:'📊',name:'Monitoramento',desc:'Mede KPIs de processo (tempo, custo, qualidade) e monitora continuamente.'},
+      {icon:'🔄',name:'Transformação',desc:'Melhoria contínua e transformação digital dos processos organizacionais.'},
+    ],
+    practices:[
+      {txt:'<strong>Escritório de Processos (BPO):</strong> crie um centro de competência para coordenar iniciativas de BPM.'},
+      {txt:'<strong>KPIs de processo:</strong> defina métricas como tempo de ciclo, taxa de erro e custo por transação.'},
+      {txt:'<strong>Automação:</strong> identifique processos candidatos a automação com RPA, N8N ou BPMS.'},
+    ],
+    tools:['ARIS','Bizagi','Camunda','Signavio','IBM BPM','N8N'],
+    connections:['BPMN 2.0','Lean IT','Six Sigma','COBIT','ISO 9001'],
+    when:'Para estruturar a disciplina de gestão de processos na organização.',
+    nivel:'Estratégico e Operacional',
+  },
+  {
+    id:'lean',cat:'processos',icon:'♻️',name:'Lean IT',fullname:'Lean Information Technology',
+    color:'#2dd4a0',
+    badges:[{txt:'Eficiência',bg:'#0d3d2e',color:'#2dd4a0'},{txt:'Eliminação Desperdício',bg:'#3d2800',color:'#f5a623'}],
+    desc:'Aplicação dos princípios Lean (Toyota) à TI. Foca na eliminação de desperdícios, entrega de valor contínua e melhoria da qualidade nos serviços e operações de TI.',
+    pillars:['Valor','Fluxo de Valor','Fluxo Contínuo','Produção Puxada','Perfeição','7 Desperdícios TI'],
+    pillarDetails:[
+      {icon:'💎',name:'Valor',desc:'Defina valor pela perspectiva do cliente — o que ele realmente precisa e está disposto a pagar.'},
+      {icon:'⛓️',name:'Fluxo de Valor',desc:'Mapeie todas as etapas (VSM) desde a demanda até a entrega de valor ao cliente.'},
+      {icon:'🌊',name:'Fluxo Contínuo',desc:'Elimine interrupções e esperas no fluxo de trabalho — work in progress limitado.'},
+      {icon:'📦',name:'Produção Puxada',desc:'Trabalhe apenas o que o cliente demanda — evite estoque de funcionalidades prontas não usadas.'},
+      {icon:'⭐',name:'Perfeição',desc:'Busca contínua pela eliminação de todo desperdício e melhoria constante.'},
+      {icon:'🗑️',name:'7 Desperdícios',desc:'Defeitos, excesso de produção, espera, transporte, inventário, movimento e processamento desnecessário.'},
+    ],
+    practices:[
+      {txt:'<strong>Value Stream Mapping:</strong> mapeie o fluxo de valor de um serviço de TI do início ao fim, identificando desperdícios.'},
+      {txt:'<strong>Kanban:</strong> visualize o trabalho, limite o WIP e gerencie o fluxo continuamente.'},
+      {txt:'<strong>Kaizen:</strong> realize workshops de melhoria contínua com a equipe para eliminar desperdícios identificados.'},
+    ],
+    tools:['Kanban boards','VSM tools','Jira','Azure DevOps','Miro'],
+    connections:['ITIL 4','Scrum','SAFe','Six Sigma','PMBOK'],
+    when:'Quando a TI precisa ser mais eficiente, reduzir desperdícios e entregar valor mais rapidamente.',
+    nivel:'Operacional',
+  },
+  {
+    id:'sixsigma',cat:'processos',icon:'📉',name:'Six Sigma',fullname:'Metodologia de Melhoria de Qualidade — DMAIC',
+    color:'#f5a623',
+    badges:[{txt:'Qualidade',bg:'#3d2800',color:'#f5a623'},{txt:'DMAIC',bg:'#1a3a6e',color:'#4f8ef7'}],
+    desc:'Metodologia de melhoria de qualidade baseada em dados e estatística. O ciclo DMAIC (Definir, Medir, Analisar, Melhorar, Controlar) elimina defeitos e reduz variabilidade.',
+    pillars:['Define — Definir','Measure — Medir','Analyze — Analisar','Improve — Melhorar','Control — Controlar'],
+    pillarDetails:[
+      {icon:'🎯',name:'Define',desc:'Defina o problema, objetivo, escopo, clientes impactados e métricas de sucesso.'},
+      {icon:'📏',name:'Measure',desc:'Colete dados do processo atual — baseline, capacidade e métricas de desempenho.'},
+      {icon:'🔍',name:'Analyze',desc:'Identifique causas raiz usando ferramentas como Ishikawa, 5 Porquês e análise estatística.'},
+      {icon:'⚙️',name:'Improve',desc:'Desenvolva e implante soluções para as causas raiz identificadas.'},
+      {icon:'🔒',name:'Control',desc:'Monitore os resultados com controles estatísticos para garantir que melhorias se sustentam.'},
+    ],
+    practices:[
+      {txt:'<strong>Definir CTQs:</strong> identifique as características críticas para a qualidade do serviço de TI na perspectiva do cliente.'},
+      {txt:'<strong>Coleta de dados:</strong> use dados reais de sistemas para medir desempenho atual antes de propor melhorias.'},
+      {txt:'<strong>5 Porquês:</strong> para cada problema de qualidade, pergunte "por quê?" 5 vezes para chegar à causa raiz.'},
+    ],
+    tools:['Minitab','JMP','Excel','Power BI','Process Sigma calculators'],
+    connections:['Lean IT','BPMN','BPM CBOK','ITIL CSI','ISO 9001'],
+    when:'Para resolver problemas de qualidade crônicos com abordagem baseada em dados.',
+    nivel:'Operacional',
+  },
+
+  // ===== RISCOS =====
+  {
+    id:'iso31000',cat:'riscos',icon:'⚠️',name:'ISO 31000',fullname:'Risk Management — Principles and Guidelines',
+    color:'#f75f5f',
+    badges:[{txt:'Gestão de Riscos',bg:'#3d1010',color:'#f75f5f'},{txt:'ISO',bg:'#0d3040',color:'#22d3ee'}],
+    desc:'Norma internacional para Gestão de Riscos. Fornece princípios, estrutura e processo para identificar, analisar, avaliar e tratar riscos de qualquer natureza.',
+    pillars:['Princípios','Estrutura','Processo de Gestão','Comunicação e Consulta','Monitoramento e Análise Crítica'],
+    pillarDetails:[
+      {icon:'📜',name:'Princípios',desc:'A gestão de riscos é integrada, estruturada, abrangente, personalizada, inclusiva, dinâmica e baseada em informação.'},
+      {icon:'🏗️',name:'Estrutura',desc:'Liderança, integração, design, implementação, avaliação e melhoria da estrutura de gestão de riscos.'},
+      {icon:'🔄',name:'Processo',desc:'Comunicação → Escopo e contexto → Avaliação → Tratamento → Monitoramento.'},
+      {icon:'📢',name:'Comunicação',desc:'Envolvimento de stakeholders em todo o processo de gestão de riscos.'},
+      {icon:'📊',name:'Monitoramento',desc:'Revisão contínua da eficácia da estrutura e do processo de gestão de riscos.'},
+    ],
+    practices:[
+      {txt:'<strong>Inventário de riscos:</strong> crie um registro centralizado com todos os riscos — probabilidade, impacto e nível.'},
+      {txt:'<strong>Matriz de riscos:</strong> classifique riscos numa matriz 5x5 (probabilidade x impacto) para priorização.'},
+      {txt:'<strong>Plano de tratamento:</strong> para cada risco, defina: aceitar, mitigar, transferir ou evitar.'},
+      {txt:'<strong>Apetite a risco:</strong> defina com a liderança o nível de risco aceitável para o negócio.'},
+      {txt:'<strong>Revisão periódica:</strong> revise o inventário de riscos trimestralmente e atualize com novos riscos identificados.'},
+    ],
+    tools:['RSA Archer','ServiceNow GRC','MetricStream','Planilhas de risco','Portal Gov TI'],
+    connections:['COBIT MEA03','ISO 27001','COSO ERM','FAIR','ISO 42001'],
+    when:'Para estruturar gestão formal de riscos em qualquer tipo de organização.',
+    nivel:'Estratégico e Operacional',
+  },
+  {
+    id:'coso',cat:'riscos',icon:'🏦',name:'COSO ERM',fullname:'Enterprise Risk Management — Committee of Sponsoring Organizations',
+    color:'#f75f5f',
+    badges:[{txt:'Risco Corporativo',bg:'#3d1010',color:'#f75f5f'},{txt:'Governança',bg:'#1a3a6e',color:'#4f8ef7'}],
+    desc:'Framework de Gestão de Riscos Corporativos (ERM) focado no alinhamento do risco com a estratégia e performance organizacional. Amplamente usado em contexto de auditoria e compliance.',
+    pillars:['Governança e Cultura','Estratégia e Objetivos','Performance','Revisão','Informação e Comunicação'],
+    pillarDetails:[
+      {icon:'👑',name:'Governança',desc:'Conselho supervisiona riscos, cultura de risco e comprometimento da liderança.'},
+      {icon:'🗺️',name:'Estratégia',desc:'Apetite a risco definido no contexto da estratégia e objetivos do negócio.'},
+      {icon:'📊',name:'Performance',desc:'Identificação, avaliação e priorização de riscos que impactam a performance.'},
+      {icon:'🔄',name:'Revisão',desc:'Revisão contínua da eficácia do ERM e incorporação de lições aprendidas.'},
+      {icon:'📢',name:'Informação',desc:'Sistemas de informação para comunicar riscos relevantes aos stakeholders certos.'},
+    ],
+    practices:[
+      {txt:'<strong>Risk appetite statement:</strong> documente formalmente o apetite a risco aprovado pelo conselho.'},
+      {txt:'<strong>Risk owner:</strong> designe responsáveis por cada categoria de risco — accountability clara.'},
+      {txt:'<strong>KRIs:</strong> defina Key Risk Indicators para monitoramento antecipado de riscos críticos.'},
+    ],
+    tools:['RSA Archer','Riskonnect','LogicGate','SAP GRC'],
+    connections:['ISO 31000','COBIT','Sox','ISO 27001','NIST CSF'],
+    when:'Para gestão de riscos corporativos alinhada à estratégia — comum em empresas de capital aberto.',
+    nivel:'Estratégico',
+  },
+  {
+    id:'fair',cat:'riscos',icon:'📐',name:'FAIR',fullname:'Factor Analysis of Information Risk',
+    color:'#f75f5f',
+    badges:[{txt:'Risco Quantitativo',bg:'#3d1010',color:'#f75f5f'},{txt:'Financeiro',bg:'#0d3d2e',color:'#2dd4a0'}],
+    desc:'Framework para quantificação financeira de riscos de informação e segurança cibernética. Permite expressar riscos em valores monetários para tomada de decisão baseada em dados.',
+    pillars:['Loss Event Frequency','Loss Magnitude','Threat Event Frequency','Vulnerability','Primary Loss','Secondary Loss'],
+    pillarDetails:[
+      {icon:'📊',name:'Frequência',desc:'Com que frequência um evento de perda pode ocorrer — combinação de ameaça e vulnerabilidade.'},
+      {icon:'💰',name:'Magnitude',desc:'Quanto pode ser perdido — perdas primárias (diretas) e secundárias (reputação, legal).'},
+      {icon:'🎯',name:'Ameaça',desc:'Agentes de ameaça, capacidades e frequência de tentativas de ataque.'},
+      {icon:'🔓',name:'Vulnerabilidade',desc:'Probabilidade de um ataque bem-sucedido dado o controle de segurança existente.'},
+    ],
+    practices:[
+      {txt:'<strong>Quantifique riscos:</strong> converta riscos de segurança em valores monetários anualizados (ALE) para priorização.'},
+      {txt:'<strong>Justifique investimentos:</strong> use FAIR para demonstrar o ROI de controles de segurança em linguagem financeira.'},
+      {txt:'<strong>Comunicação executiva:</strong> apresente riscos em R$ ao invés de "Alto/Médio/Baixo" para o board.'},
+    ],
+    tools:['RiskLens','FAIR-U','OpenFAIR','Planilhas de modelagem'],
+    connections:['ISO 31000','NIST CSF','COSO ERM','ISO 27001'],
+    when:'Para quantificar riscos de segurança em valores financeiros e justificar investimentos em segurança.',
+    nivel:'Estratégico',
+  },
+
+  // ===== FINANCEIRO =====
+  {
+    id:'tbm',cat:'financeiro',icon:'💰',name:'TBM',fullname:'Technology Business Management',
+    color:'#2dd4a0',
+    badges:[{txt:'FinOps TI',bg:'#0d3d2e',color:'#2dd4a0'},{txt:'Financeiro',bg:'#1a3a6e',color:'#4f8ef7'}],
+    desc:'Framework para gestão financeira de TI orientada ao valor de negócio. Define como classificar, alocar e comunicar os custos de TI em linguagem que o negócio compreende.',
+    pillars:['Taxonomia TBM','Custo por Serviço','Custo por Business Unit','Custo por Aplicação','Benchmarking','Valor de TI'],
+    pillarDetails:[
+      {icon:'🗂️',name:'Taxonomia',desc:'Estrutura padronizada de classificação de custos de TI: Infraestrutura, Aplicações e Serviços.'},
+      {icon:'⚙️',name:'Por Serviço',desc:'Quanto custa cada serviço de TI entregue — e-mail, ERP, suporte — por usuário ou transação.'},
+      {icon:'🏢',name:'Por Unidade',desc:'Alocação de custos de TI por área de negócio consumidora.'},
+      {icon:'💻',name:'Por Aplicação',desc:'Custo total de cada aplicação — licença, infraestrutura, suporte e desenvolvimento.'},
+      {icon:'📊',name:'Benchmarking',desc:'Comparação dos custos e serviços de TI com empresas similares do mercado.'},
+      {icon:'💎',name:'Valor',desc:'Demonstração do valor que a TI entrega ao negócio além do custo.'},
+    ],
+    practices:[
+      {txt:'<strong>Taxonomia de custos:</strong> classifique todos os gastos de TI na estrutura TBM — torre de TI, serviços e aplicações.'},
+      {txt:'<strong>Custo por usuário:</strong> calcule o custo mensal de TI por colaborador — benchmark típico: R$ 800 a R$ 2.500.'},
+      {txt:'<strong>Chargeback/Showback:</strong> mostre para cada área quanto ela consome de TI — aumenta consciência de custo.'},
+      {txt:'<strong>CAPEX vs OPEX:</strong> separe investimentos (CAPEX) de despesas operacionais (OPEX) para gestão financeira adequada.'},
+    ],
+    tools:['Apptio','CloudHealth','Azure Cost Management','AWS Cost Explorer','Power BI','Portal Gov TI'],
+    connections:['COBIT APO06','ITIL 4 Financial','FinOps','ISO 20000'],
+    when:'Para transformar TI de centro de custo em parceiro de negócio com transparência financeira.',
+    nivel:'Estratégico e Tático',
+  },
+  {
+    id:'finops',cat:'financeiro',icon:'☁️',name:'FinOps',fullname:'Financial Operations — Cloud Financial Management',
+    color:'#2dd4a0',
+    badges:[{txt:'Cloud Financeiro',bg:'#0d3d2e',color:'#2dd4a0'},{txt:'AWS/Azure/GCP',bg:'#0d3040',color:'#22d3ee'}],
+    desc:'Framework para gestão financeira de ambientes cloud. Une equipes de TI, Financeiro e Negócio para otimizar custos e maximizar o valor dos investimentos em cloud.',
+    pillars:['Inform — Visibilidade','Optimize — Otimização','Operate — Operação'],
+    pillarDetails:[
+      {icon:'👁️',name:'Inform',desc:'Visibilidade e alocação de custos cloud por projeto, equipe e serviço em tempo real.'},
+      {icon:'⚙️',name:'Optimize',desc:'Rightsizing, Reserved Instances, Savings Plans e eliminação de recursos ociosos.'},
+      {icon:'🔄',name:'Operate',desc:'Processos contínuos de revisão, alertas de custo e cultura de responsabilidade financeira.'},
+    ],
+    practices:[
+      {txt:'<strong>Tags em tudo:</strong> tague todos os recursos cloud com projeto, ambiente e equipe responsável para alocação de custo.'},
+      {txt:'<strong>Rightsizing:</strong> reduza instâncias superdimensionadas — economias típicas de 20-30% do gasto cloud.'},
+      {txt:'<strong>Reserved Instances:</strong> para workloads estáveis, use reservas de 1-3 anos — economias de até 70%.'},
+      {txt:'<strong>Alertas de custo:</strong> configure alertas automáticos quando gastos ultrapassarem limites definidos.'},
+    ],
+    tools:['AWS Cost Explorer','Azure Cost Management','GCP Billing','CloudHealth','Spot.io','Apptio Cloudability'],
+    connections:['TBM','COBIT APO06','AWS Well-Architected','DevOps'],
+    when:'Para empresas com infraestrutura cloud que precisam controlar e otimizar gastos.',
+    nivel:'Operacional e Tático',
+  },
+
+  // ===== ARQUITETURA =====
+  {
+    id:'togaf',cat:'arquitetura',icon:'🏗️',name:'TOGAF',fullname:'The Open Group Architecture Framework',
+    color:'#22d3ee',
+    badges:[{txt:'Arquitetura Empresarial',bg:'#0d3040',color:'#22d3ee'},{txt:'The Open Group',bg:'#1a3a6e',color:'#4f8ef7'}],
+    desc:'Framework de Arquitetura Empresarial mais utilizado no mundo. Define um método (ADM) e conjunto de ferramentas para desenvolver e gerenciar arquiteturas de negócio, dados, aplicações e tecnologia.',
+    pillars:['ADM — Architecture Development Method','Negócio','Dados','Aplicações','Tecnologia','Capacidades TOGAF'],
+    pillarDetails:[
+      {icon:'🔄',name:'ADM',desc:'Método iterativo de 9 fases para desenvolver arquitetura empresarial — desde a visão até a governança.'},
+      {icon:'🏢',name:'Negócio',desc:'Processos, funções, papéis e objetivos de negócio que a TI deve suportar.'},
+      {icon:'🗄️',name:'Dados',desc:'Estrutura de dados, modelos e gestão de ativos de informação da organização.'},
+      {icon:'💻',name:'Aplicações',desc:'Portfólio de aplicações, integrações e interfaces entre sistemas.'},
+      {icon:'⚙️',name:'Tecnologia',desc:'Infraestrutura de hardware, software e redes que suportam as aplicações.'},
+      {icon:'🎯',name:'Capacidades',desc:'Repositório de arquitetura, padrões e blocos de construção reutilizáveis.'},
+    ],
+    practices:[
+      {txt:'<strong>Inventário de aplicações:</strong> mapeie todas as aplicações, integrações e dependências da organização.'},
+      {txt:'<strong>Arquitetura de referência:</strong> defina padrões tecnológicos aprovados — cloud, banco de dados, linguagens.'},
+      {txt:'<strong>Roadmap tecnológico:</strong> crie um plano de evolução da arquitetura alinhado à estratégia de negócio.'},
+    ],
+    tools:['Sparx EA','BiZZdesign','ARIS','LeanIX','Orbus','Ardoq'],
+    connections:['COBIT APO','ISO 37000','PMBOK','BPMN','DAMA-DMBOK'],
+    when:'Para grandes organizações que precisam alinhar TI à estratégia de negócio com visão arquitetural.',
+    nivel:'Estratégico',
+  },
+  {
+    id:'devops',cat:'arquitetura',icon:'🔁',name:'DevOps',fullname:'Development and Operations — Cultura e Práticas',
+    color:'#22d3ee',
+    badges:[{txt:'DevOps',bg:'#0d3040',color:'#22d3ee'},{txt:'CI/CD',bg:'#0d3d2e',color:'#2dd4a0'}],
+    desc:'Cultura e conjunto de práticas que integra desenvolvimento (Dev) e operações (Ops) para acelerar entrega de software com qualidade, automação e colaboração contínua.',
+    pillars:['Cultura e Colaboração','CI/CD Pipeline','Infraestrutura como Código','Monitoramento Contínuo','Segurança (DevSecOps)','Feedback Contínuo'],
+    pillarDetails:[
+      {icon:'🤝',name:'Cultura',desc:'Elimina silos entre Dev e Ops — responsabilidade compartilhada pelo produto em produção.'},
+      {icon:'🚀',name:'CI/CD',desc:'Integração e entrega contínua — código vai automaticamente da escrita ao produção com testes.'},
+      {icon:'📝',name:'IaC',desc:'Infraestrutura como código — ambientes criados e gerenciados via código (Terraform, Ansible).'},
+      {icon:'📊',name:'Monitoramento',desc:'Observabilidade completa — métricas, logs e traces para visibilidade do sistema em produção.'},
+      {icon:'🔐',name:'DevSecOps',desc:'Segurança integrada ao pipeline — não como etapa final mas em todo o ciclo de desenvolvimento.'},
+      {icon:'🔄',name:'Feedback',desc:'Loops rápidos de feedback do usuário para informar decisões de desenvolvimento.'},
+    ],
+    practices:[
+      {txt:'<strong>Pipeline CI/CD:</strong> automatize build, teste e deploy — elimine deployments manuais e propensos a erro.'},
+      {txt:'<strong>Infraestrutura como Código:</strong> use Terraform ou Ansible para criar e versionar infraestrutura.'},
+      {txt:'<strong>Feature flags:</strong> habilite/desabilite features em produção sem novo deploy — reduz risco.'},
+      {txt:'<strong>Observabilidade:</strong> implante métricas (Prometheus), logs (ELK) e traces (Jaeger) para visibilidade completa.'},
+    ],
+    tools:['Jenkins','GitLab CI','GitHub Actions','Terraform','Ansible','Kubernetes','Prometheus','Grafana'],
+    connections:['Scrum','SAFe','ITIL 4','NIST CSF','FinOps'],
+    when:'Para times de desenvolvimento que precisam entregar software com velocidade e qualidade.',
+    nivel:'Operacional',
+  },
+  {
+    id:'itam',cat:'arquitetura',icon:'💻',name:'ITAM',fullname:'IT Asset Management — ISO 19770',
+    color:'#22d3ee',
+    badges:[{txt:'Ativos TI',bg:'#0d3040',color:'#22d3ee'},{txt:'ISO 19770',bg:'#1a3a6e',color:'#4f8ef7'}],
+    desc:'Gestão de Ativos de TI — processos para controlar ciclo de vida completo de hardware, software e ativos de nuvem para reduzir custos, riscos legais e aumentar eficiência.',
+    pillars:['SAM — Gestão de Software','HAM — Gestão de Hardware','Cloud Asset Management','Ciclo de Vida de Ativos','Licenciamento e Compliance'],
+    pillarDetails:[
+      {icon:'💿',name:'SAM',desc:'Software Asset Management — inventário, licenciamento e conformidade de todos os softwares.'},
+      {icon:'🖥️',name:'HAM',desc:'Hardware Asset Management — inventário, rastreamento e ciclo de vida de equipamentos.'},
+      {icon:'☁️',name:'Cloud Assets',desc:'Gestão de recursos cloud — VMs, containers, storage e outros ativos de nuvem.'},
+      {icon:'♻️',name:'Ciclo de Vida',desc:'Da aquisição ao descarte — cada ativo gerenciado em todo seu ciclo de vida.'},
+      {icon:'⚖️',name:'Compliance',desc:'Conformidade com contratos de licença — evita auditorias de fabricantes e multas.'},
+    ],
+    practices:[
+      {txt:'<strong>Inventário automático:</strong> use ferramentas para descoberta automática de hardware e software na rede.'},
+      {txt:'<strong>SAM:</strong> reconcilie licenças adquiridas com softwares instalados para evitar deficit e excesso.'},
+      {txt:'<strong>CMDB:</strong> mantenha Configuration Management Database atualizado com todos os itens de configuração.'},
+      {txt:'<strong>Descarte seguro:</strong> implante processo de descarte seguro de hardware com eliminação de dados.'},
+    ],
+    tools:['ServiceNow ITAM','Flexera','Snow Software','Lansweeper','ManageEngine','GLPI'],
+    connections:['ITIL 4','ISO 27001','COBIT APO','TBM','FinOps'],
+    when:'Para controlar custos de licenciamento, evitar auditorias e gerenciar ativos de TI.',
+    nivel:'Operacional',
+  },
+
+  // ===== QUALIDADE =====
+  {
+    id:'iso9001',cat:'qualidade',icon:'🏅',name:'ISO 9001',fullname:'Quality Management Systems — Sistema de Gestão da Qualidade',
+    color:'#2dd4a0',
+    badges:[{txt:'Qualidade',bg:'#0d3d2e',color:'#2dd4a0'},{txt:'Certificação',bg:'#1a3a6e',color:'#4f8ef7'}],
+    desc:'Norma internacional para Sistema de Gestão da Qualidade (SGQ). Define requisitos para que organizações demonstrem capacidade de fornecer produtos e serviços que atendam às necessidades dos clientes.',
+    pillars:['Contexto da Organização','Liderança','Planejamento','Suporte','Operação','Avaliação de Desempenho','Melhoria'],
+    pillarDetails:[
+      {icon:'🏢',name:'Contexto',desc:'Entendimento da organização, partes interessadas e escopo do SGQ.'},
+      {icon:'👑',name:'Liderança',desc:'Comprometimento da alta direção, política da qualidade e papéis e responsabilidades.'},
+      {icon:'📋',name:'Planejamento',desc:'Riscos e oportunidades, objetivos da qualidade e planejamento de mudanças.'},
+      {icon:'🔧',name:'Suporte',desc:'Recursos, competências, conscientização, comunicação e informação documentada.'},
+      {icon:'⚙️',name:'Operação',desc:'Planejamento operacional, requisitos de produtos/serviços, design e controle de saídas.'},
+      {icon:'📊',name:'Avaliação',desc:'Monitoramento, medição, análise, auditoria interna e revisão pela direção.'},
+      {icon:'📈',name:'Melhoria',desc:'Não conformidades, ações corretivas e melhoria contínua.'},
+    ],
+    practices:[
+      {txt:'<strong>Política da qualidade:</strong> documente comprometimento com qualidade e comunique a todos os colaboradores.'},
+      {txt:'<strong>Indicadores:</strong> defina KPIs de qualidade para cada processo — satisfação do cliente, taxa de defeitos etc.'},
+      {txt:'<strong>Auditoria interna:</strong> realize auditorias semestrais para identificar não conformidades antes da auditoria externa.'},
+      {txt:'<strong>Ações corretivas:</strong> para cada não conformidade, identifique causa raiz e implante ação corretiva eficaz.'},
+    ],
+    tools:['Q-Pulse','Qualtrax','IsoTracker','SmartSolve','SoftExpert'],
+    connections:['ISO 27001','ISO 20000','COBIT','Six Sigma','PMBOK'],
+    when:'Para empresas que querem certificar qualidade de produtos e serviços e melhorar satisfação do cliente.',
+    nivel:'Estratégico e Operacional',
+  },
+];
+
+// =====================================================================
+// RENDER
+// =====================================================================
+let catAtiva = 'todos';
+let buscaAtual = '';
+
+function renderCats() {
+  document.getElementById('catsEl').innerHTML = categorias.map(c => `
+    <button class="cat-btn ${c.id===catAtiva?'active':''}"
+      style="${c.id===catAtiva?`background:${c.color};border-color:${c.color};`:''};"
+      onclick="setCat('${c.id}')">
+      <span class="cat-icon">${c.icon}</span>${c.label}
+    </button>`).join('');
+}
+
+function setCat(id) {
+  catAtiva = id;
+  renderCats();
+  renderGrid();
+}
+
+function filtrar() {
+  buscaAtual = document.getElementById('searchInp').value.toLowerCase();
+  renderGrid();
+}
+
+function getFiltered() {
+  return frameworks.filter(f => {
+    const matchCat = catAtiva === 'todos' || f.cat === catAtiva;
+    const matchBusca = !buscaAtual ||
+      f.name.toLowerCase().includes(buscaAtual) ||
+      f.fullname.toLowerCase().includes(buscaAtual) ||
+      f.desc.toLowerCase().includes(buscaAtual) ||
+      f.pillars.some(p=>p.toLowerCase().includes(buscaAtual));
+    return matchCat && matchBusca;
+  });
+}
+
+function renderGrid() {
+  const filtered = getFiltered();
+  document.getElementById('statTotal').textContent = frameworks.length;
+  document.getElementById('countBadge').textContent = filtered.length + ' framework' + (filtered.length!==1?'s':'');
+  document.getElementById('emptyState').style.display = filtered.length ? 'none' : 'block';
+  document.getElementById('fwGrid').innerHTML = filtered.map(f => `
+    <div class="fw-card" onclick="openModal('${f.id}')">
+      <div class="fw-accent" style="background:${f.color};"></div>
+      <div class="fw-card-top">
+        <div class="fw-card-header">
+          <div class="fw-icon">${f.icon}</div>
+          <div class="fw-badges">${f.badges.map(b=>`<span class="fw-badge" style="background:${b.bg};color:${b.color};">${b.txt}</span>`).join('')}</div>
+        </div>
+        <div class="fw-name">${f.name}</div>
+        <div class="fw-fullname">${f.fullname}</div>
+        <div class="fw-desc">${f.desc.substring(0,140)}${f.desc.length>140?'...':''}</div>
+      </div>
+      <div class="fw-card-body">
+        <div class="fw-pillars">${f.pillars.slice(0,4).map(p=>`<span class="fw-pillar">${p.split('—')[0].trim()}</span>`).join('')}${f.pillars.length>4?`<span class="fw-pillar">+${f.pillars.length-4}</span>`:''}</div>
+        <div class="fw-card-footer">
+          <span class="fw-tools">🛠️ ${f.tools.slice(0,3).join(' · ')}</span>
+          <button class="fw-btn" style="color:${f.color};">Ver detalhes →</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function openModal(id) {
+  const f = frameworks.find(x=>x.id===id);
+  if(!f) return;
+  document.getElementById('modalContent').innerHTML = `
+    <div class="fw-accent" style="background:${f.color};border-radius:18px 18px 0 0;height:4px;"></div>
+    <div class="modal-hero">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <div class="modal-hero-top">
+        <div class="modal-icon">${f.icon}</div>
+        <div>
+          <div class="modal-name">${f.name}</div>
+          <div class="modal-fullname">${f.fullname}</div>
+          <div class="modal-badges">${f.badges.map(b=>`<span class="fw-badge" style="background:${b.bg};color:${b.color};font-size:10px;padding:3px 9px;">${b.txt}</span>`).join('')}
+            <span class="fw-badge" style="background:var(--bg3);color:var(--text2);font-size:10px;padding:3px 9px;">📊 ${f.nivel}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <div class="modal-section-title">O que é</div>
+        <div class="modal-text">${f.desc}</div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">Quando usar</div>
+        <div style="background:var(--bg3);border-left:3px solid ${f.color};border-radius:0 8px 8px 0;padding:12px 14px;font-size:13px;color:var(--text2);line-height:1.6;">${f.when}</div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">Principais pilares</div>
+        <div class="pillar-grid">${f.pillarDetails.map(p=>`
+          <div class="pillar-card">
+            <div class="pillar-card-icon">${p.icon}</div>
+            <div class="pillar-card-name" style="color:${f.color};">${p.name}</div>
+            <div class="pillar-card-desc">${p.desc}</div>
+          </div>`).join('')}
+        </div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">Como aplicar na prática</div>
+        <div class="practice-list">${f.practices.map((p,i)=>`
+          <div class="practice-item">
+            <div class="practice-num" style="background:${f.color};">${i+1}</div>
+            <div class="practice-text">${p.txt}</div>
+          </div>`).join('')}
+        </div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">Ferramentas que suportam</div>
+        <div class="tools-grid">${f.tools.map(t=>`<span class="tool-tag">${t}</span>`).join('')}</div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">Frameworks relacionados</div>
+        <div class="connections-grid">${f.connections.map(c=>`<span class="conn-tag" style="color:${f.color};border-color:${f.color};background:${f.color}22;">${c}</span>`).join('')}</div>
+      </div>
+    </div>`;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+
+// INIT
+renderCats();
+renderGrid();
+</script>
+</body>
+</html>
